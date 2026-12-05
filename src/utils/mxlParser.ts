@@ -10,9 +10,11 @@ export async function parseMusicXmlBuffer(
 ): Promise<{ xml: string; title: string }> {
   const normalizedName = fileName.normalize('NFC');
   const lower = normalizedName.toLowerCase();
+  const bytes = new Uint8Array(buffer);
+  const isZipHeader = bytes.length >= 2 && bytes[0] === 0x50 && bytes[1] === 0x4b;
   let xmlText: string;
 
-  if (lower.endsWith('.mxl')) {
+  if (lower.endsWith('.mxl') || isZipHeader) {
     const zip = await JSZip.loadAsync(buffer);
 
     // META-INF/container.xml からルートXMLパスを特定

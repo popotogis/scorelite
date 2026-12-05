@@ -47,7 +47,6 @@ export const LibrarySheet: React.FC<LibrarySheetProps> = ({
           <input
             ref={fileInputRef}
             type="file"
-            accept=".mxl,.musicxml,.xml"
             style={{ display: 'none' }}
             onChange={handleFileChange}
           />
