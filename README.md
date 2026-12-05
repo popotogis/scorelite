@@ -2,6 +2,8 @@
 
 MuseScore PC版などから書き出した MusicXML (`.mxl` / `.musicxml` / `.xml`) を、スマートフォンのブラウザ上で快適に閲覧・パート練習できる軽量Webアプリ（PWA）です。
 
+公開URL: https://popotogis.github.io/scorelite/
+
 ## 主な機能
 
 - **MusicXML / MXL 読み込み＆オフライン保存**: 端末内の楽譜を読み込むとブラウザ内（IndexedDB）に保存され、次回から一覧ですぐ開けます。ドラッグ＆ドロップにも対応しています。
