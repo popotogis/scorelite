@@ -1,0 +1,16 @@
+{
+  "name": "ScoreLite - 軽量楽譜ビューアー",
+  "short_name": "ScoreLite",
+  "description": "MusicXML (.mxl) をスマホで快適に閲覧・パート別練習できる軽量楽譜ビューアー",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f8f5",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
