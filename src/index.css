@@ -400,6 +400,10 @@ button:disabled {
   border-radius: 10px;
 }
 
+.segmented-control.segmented-two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .segment-btn {
   padding: 7px 4px;
   border-radius: 8px;
@@ -626,6 +630,44 @@ button:disabled {
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.secondary-full-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.secondary-full-btn:active {
+  background: var(--surface-subtle);
+}
+
+.top-pdf-btn {
+  width: 32px;
+  height: 32px;
+}
+
+.pdf-action-area {
+  padding-top: 2px;
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
 }
 
 .helper-text {

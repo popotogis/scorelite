@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ChevronLeft,
   ChevronRight,
+  FileDown,
   FolderOpen,
   Pause,
   Play,
@@ -17,6 +18,7 @@ import { ScoreCanvas } from './components/ScoreCanvas';
 import { MixerSheet } from './components/MixerSheet';
 import { LoopTempoSheet } from './components/LoopTempoSheet';
 import { LibrarySheet } from './components/LibrarySheet';
+import { ExportPdfSheet } from './components/ExportPdfSheet';
 import { parseMusicXmlFile } from './utils/mxlParser';
 import { deleteScore, getAllScores, saveScore } from './utils/storage';
 import { loadBundledScores } from './utils/bundledScores';
@@ -54,7 +56,7 @@ export function App() {
   const [loop, setLoop] = useState<LoopConfig>({ enabled: false, startMeasure: 1, endMeasure: 4 });
   const [zoom, setZoom] = useState<number>(getInitialZoom);
 
-  const [activeSheet, setActiveSheet] = useState<'none' | 'mixer' | 'tempo' | 'library'>('none');
+  const [activeSheet, setActiveSheet] = useState<'none' | 'mixer' | 'tempo' | 'library' | 'pdf'>('none');
   const [toast, setToast] = useState<string | null>(null);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
 
@@ -324,6 +326,16 @@ export function App() {
             <Timer size={14} />
             <span>{countInTotal}cnt</span>
           </button>
+          <button
+            type="button"
+            className="icon-btn top-pdf-btn"
+            onClick={() => setActiveSheet('pdf')}
+            disabled={!activeScore}
+            aria-label="PDFでエクスポート"
+            title="PDFでエクスポート"
+          >
+            <FileDown size={18} />
+          </button>
         </div>
       </header>
 
@@ -432,6 +444,17 @@ export function App() {
         onChangeMetronomeVolume={handleChangeMetronomeVolume}
         onChangeCountIn={handleChangeCountIn}
         onChangeZoom={setZoom}
+        onOpenPdfExport={() => setActiveSheet('pdf')}
+      />
+
+      <ExportPdfSheet
+        open={activeSheet === 'pdf'}
+        xml={activeScore?.xml ?? ''}
+        title={activeScore?.title ?? 'score'}
+        parts={parts}
+        onClose={() => setActiveSheet('none')}
+        onSuccess={showToast}
+        onError={showToast}
       />
 
       <LibrarySheet

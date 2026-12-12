@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Minus, Plus, Repeat, X } from 'lucide-react';
+import { FileDown, Minus, Plus, Repeat, X } from 'lucide-react';
 import type { LoopConfig } from '../types';
 
 interface LoopTempoSheetProps {
@@ -20,6 +20,7 @@ interface LoopTempoSheetProps {
   onChangeMetronomeVolume: (volume: number) => void;
   onChangeCountIn: (enabled: boolean) => void;
   onChangeZoom: (zoom: number) => void;
+  onOpenPdfExport: () => void;
 }
 
 const TEMPO_PRESETS = [0.7, 0.85, 1.0, 1.15];
@@ -42,6 +43,7 @@ export const LoopTempoSheet: React.FC<LoopTempoSheetProps> = ({
   onChangeMetronomeVolume,
   onChangeCountIn,
   onChangeZoom,
+  onOpenPdfExport,
 }) => {
   const [draftZoom, setDraftZoom] = useState(zoom);
 
@@ -213,6 +215,18 @@ export const LoopTempoSheet: React.FC<LoopTempoSheetProps> = ({
               onKeyUp={commitZoom}
             />
           </div>
+
+          <button
+            type="button"
+            className="secondary-full-btn"
+            onClick={() => {
+              commitZoom();
+              onOpenPdfExport();
+            }}
+          >
+            <FileDown size={18} />
+            <span>この楽譜をPDFでエクスポート</span>
+          </button>
         </div>
       </div>
     </div>
